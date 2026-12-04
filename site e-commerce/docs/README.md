@@ -14,3 +14,18 @@ Ce dossier présente le projet depuis ses bases. Lisez les fichiers dans l'ordre
 - [10 Schéma de la base de données](10-Database-Schema.md)
 - [11 Diagramme de classes](11-Class-Diagram.md)
 - [12 Guide de présentation](12-Presentation-Guide.md)
+
+## Diagrammes exportables
+
+- [Diagramme UML des classes — PNG](diagramme-classes.png) · [SVG vectoriel](diagramme-classes.svg)
+- [Schéma de la base de données — PNG](schema-base-de-donnees.png) · [SVG vectoriel](schema-base-de-donnees.svg)
+
+Les PNG sont prêts à être insérés dans une présentation. Les SVG sont des images vectorielles que vous pouvez agrandir sans perte de qualité ou modifier dans Inkscape.
+
+### Diagramme UML des classes
+
+![Diagramme UML des classes de StudyStore](diagramme-classes.svg)
+
+### Schéma de la base de données
+
+![Schéma relationnel de la base de données de StudyStore](schema-base-de-donnees.svg)

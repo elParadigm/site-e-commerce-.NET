@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1510" viewBox="0 0 1600 1510" role="img" aria-labelledby="title desc">
+  <title id="title">Schéma relationnel de la base de données — StudyStore</title>
+  <desc id="desc">Schéma des tables Categories, Products, Orders, OrderItems et des colonnes principales de AspNetUsers, avec les clés réellement configurées.</desc>
+  <defs>
+	<style>
+	  text { font-family: "Segoe UI", Arial, sans-serif; fill: #202b2a; }
+	  .title { font-size: 34px; font-weight: 700; }
+	  .subtitle { font-size: 16px; fill: #596663; }
+	  .table { fill: #fffdf9; stroke: #344c48; stroke-width: 2; }
+	  .head { fill: #e8eee8; }
+	  .table-name { font-size: 21px; font-weight: 700; }
+	  .row { font-size: 15px; }
+	  .key { font-size: 13px; font-weight: 700; fill: #b64732; }
+	  .relation { stroke: #344c48; stroke-width: 2.5; fill: none; }
+	  .logical { stroke: #b64732; stroke-width: 2; stroke-dasharray: 9 7; fill: none; }
+	  .label { font-size: 14px; font-weight: 600; fill: #344c48; }
+	  .note { fill: #f5eee2; stroke: #b64732; stroke-width: 1.5; }
+	  .note-text { font-size: 14px; }
+	  .muted { font-size: 14px; fill: #596663; }
+	</style>
+	<marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344c48"/></marker>
+	<marker id="logical-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b64732"/></marker>
+  </defs>
+  <rect width="1600" height="1510" fill="#f7f4ed"/>
+  <text x="60" y="58" class="title">Schéma relationnel de la base de données</text>
+  <text x="60" y="88" class="subtitle">StudyStore — SQL Server / Entity Framework Core</text>
+
+  <path d="M 650 275 L 880 275" class="relation" marker-end="url(#fk)"/>
+  <text x="670" y="258" class="label">Categories.Id ← Products.CategoryId</text>
+  <path d="M 650 810 L 880 810" class="logical" marker-start="url(#logical-arrow)"/>
+  <text x="665" y="790" class="label">UserId (référence logique, sans FK SQL)</text>
+  <path d="M 1205 1100 L 1205 1160" class="relation" marker-end="url(#fk)"/>
+  <text x="1220" y="1138" class="label">OrderId</text>
+
+  <g>
+	<rect x="70" y="150" width="580" height="255" rx="8" class="table"/>
+	<path d="M 70 158 Q 70 150 78 150 H 642 Q 650 150 650 158 V 198 H 70 Z" class="head"/>
+	<text x="360" y="179" text-anchor="middle" class="table-name">Categories</text>
+	<line x1="70" y1="198" x2="650" y2="198" stroke="#344c48"/>
+	<text x="92" y="231" class="key">PK</text><text x="145" y="231" class="row">Id — int, identité</text>
+	<line x1="70" y1="244" x2="650" y2="244" stroke="#e1ddd4"/>
+	<text x="145" y="276" class="row">Name — nvarchar(80), NOT NULL</text>
+	<text x="92" y="345" class="muted">Une catégorie peut regrouper plusieurs produits.</text>
+	<text x="92" y="373" class="muted">La suppression est restreinte si des produits y sont liés.</text>
+  </g>
+
+  <g>
+	<rect x="880" y="130" width="650" height="430" rx="8" class="table"/>
+	<path d="M 880 138 Q 880 130 888 130 H 1522 Q 1530 130 1530 138 V 178 H 880 Z" class="head"/>
+	<text x="1205" y="159" text-anchor="middle" class="table-name">Products</text>
+	<line x1="880" y1="178" x2="1530" y2="178" stroke="#344c48"/>
+	<text x="902" y="211" class="key">PK</text><text x="955" y="211" class="row">Id — int, identité</text>
+	<line x1="880" y1="224" x2="1530" y2="224" stroke="#e1ddd4"/>
+	<text x="955" y="254" class="row">Name — nvarchar(160), NOT NULL</text>
+	<line x1="880" y1="267" x2="1530" y2="267" stroke="#e1ddd4"/>
+	<text x="955" y="297" class="row">Description — nvarchar(2000), NOT NULL</text>
+	<line x1="880" y1="310" x2="1530" y2="310" stroke="#e1ddd4"/>
+	<text x="955" y="340" class="row">Price — decimal(18,2), NOT NULL</text>
+	<line x1="880" y1="353" x2="1530" y2="353" stroke="#e1ddd4"/>
+	<text x="955" y="383" class="row">ImageUrl — nvarchar(500), NOT NULL</text>
+	<line x1="880" y1="396" x2="1530" y2="396" stroke="#e1ddd4"/>
+	<text x="955" y="426" class="row">StockQuantity — int, NOT NULL</text>
+	<line x1="880" y1="439" x2="1530" y2="439" stroke="#e1ddd4"/>
+	<text x="955" y="469" class="row">Popularity — int, NOT NULL</text>
+	<line x1="880" y1="482" x2="1530" y2="482" stroke="#e1ddd4"/>
+	<text x="902" y="520" class="key">FK</text><text x="955" y="520" class="row">CategoryId — int, NOT NULL → Categories.Id</text>
+  </g>
+
+  <g>
+	<rect x="70" y="650" width="580" height="330" rx="8" class="table"/>
+	<path d="M 70 658 Q 70 650 78 650 H 642 Q 650 650 650 658 V 698 H 70 Z" class="head"/>
+	<text x="360" y="679" text-anchor="middle" class="table-name">AspNetUsers (extrait)</text>
+	<line x1="70" y1="698" x2="650" y2="698" stroke="#344c48"/>
+	<text x="92" y="731" class="key">PK</text><text x="145" y="731" class="row">Id — nvarchar(450)</text>
+	<line x1="70" y1="744" x2="650" y2="744" stroke="#e1ddd4"/>
+	<text x="145" y="774" class="row">UserName — nvarchar(256), nullable</text>
+	<line x1="70" y1="787" x2="650" y2="787" stroke="#e1ddd4"/>
+	<text x="145" y="817" class="row">Email — nvarchar(256), nullable</text>
+	<line x1="70" y1="830" x2="650" y2="830" stroke="#e1ddd4"/>
+	<text x="145" y="860" class="row">FirstName — nvarchar(60), NOT NULL</text>
+	<line x1="70" y1="873" x2="650" y2="873" stroke="#e1ddd4"/>
+	<text x="145" y="903" class="row">LastName — nvarchar(60), NOT NULL</text>
+	<text x="92" y="947" class="muted">Identity ajoute aussi ses colonnes et tables standard.</text>
+  </g>
+
+  <g>
+	<rect x="880" y="620" width="650" height="480" rx="8" class="table"/>
+	<path d="M 880 628 Q 880 620 888 620 H 1522 Q 1530 620 1530 628 V 668 H 880 Z" class="head"/>
+	<text x="1205" y="649" text-anchor="middle" class="table-name">Orders</text>
+	<line x1="880" y1="668" x2="1530" y2="668" stroke="#344c48"/>
+	<text x="902" y="701" class="key">PK</text><text x="955" y="701" class="row">Id — int, identité</text>
+	<line x1="880" y1="714" x2="1530" y2="714" stroke="#e1ddd4"/>
+	<text x="902" y="744" class="key">UQ</text><text x="955" y="744" class="row">OrderNumber — nvarchar(20), unique</text>
+	<line x1="880" y1="757" x2="1530" y2="757" stroke="#e1ddd4"/>
+	<text x="955" y="787" class="row">UserId — nvarchar(max), NOT NULL (pas de FK SQL)</text>
+	<line x1="880" y1="800" x2="1530" y2="800" stroke="#e1ddd4"/>
+	<text x="955" y="830" class="row">CustomerName — nvarchar(120), NOT NULL</text>
+	<line x1="880" y1="843" x2="1530" y2="843" stroke="#e1ddd4"/>
+	<text x="955" y="873" class="row">Email — nvarchar(160), NOT NULL</text>
+	<line x1="880" y1="886" x2="1530" y2="886" stroke="#e1ddd4"/>
+	<text x="955" y="916" class="row">ShippingAddress — nvarchar(300), NOT NULL</text>
+	<line x1="880" y1="929" x2="1530" y2="929" stroke="#e1ddd4"/>
+	<text x="955" y="959" class="row">Status / PaymentStatus — nvarchar(30), NOT NULL</text>
+	<line x1="880" y1="972" x2="1530" y2="972" stroke="#e1ddd4"/>
+	<text x="955" y="1002" class="row">CreatedAt — datetime2, NOT NULL</text>
+	<line x1="880" y1="1015" x2="1530" y2="1015" stroke="#e1ddd4"/>
+	<text x="955" y="1045" class="row">Total — decimal(18,2), NOT NULL</text>
+	<text x="902" y="1080" class="key">FK logique vers AspNetUsers.Id uniquement dans le code</text>
+  </g>
+
+  <g>
+	<rect x="880" y="1160" width="650" height="280" rx="8" class="table"/>
+	<path d="M 880 1168 Q 880 1160 888 1160 H 1522 Q 1530 1160 1530 1168 V 1200 H 880 Z" class="head"/>
+	<text x="1205" y="1187" text-anchor="middle" class="table-name">OrderItems</text>
+	<line x1="880" y1="1200" x2="1530" y2="1200" stroke="#344c48"/>
+	<text x="902" y="1231" class="key">PK</text><text x="955" y="1231" class="row">Id — int, identité</text>
+	<line x1="880" y1="1244" x2="1530" y2="1244" stroke="#e1ddd4"/>
+	<text x="902" y="1274" class="key">FK</text><text x="955" y="1274" class="row">OrderId — int, NOT NULL → Orders.Id (cascade)</text>
+	<line x1="880" y1="1287" x2="1530" y2="1287" stroke="#e1ddd4"/>
+	<text x="955" y="1317" class="row">ProductId — int, NOT NULL (pas de FK SQL configurée)</text>
+	<line x1="880" y1="1330" x2="1530" y2="1330" stroke="#e1ddd4"/>
+	<text x="955" y="1360" class="row">ProductName — nvarchar(max), UnitPrice — decimal(18,2)</text>
+	<text x="955" y="1390" class="row">Quantity — int, NOT NULL</text>
+  </g>
+
+  <rect x="70" y="1150" width="580" height="260" rx="8" class="note"/>
+  <text x="95" y="1185" class="note-text" font-weight="700">À noter pour lire le schéma</text>
+  <text x="95" y="1220" class="note-text">• Trait plein : clé étrangère réellement créée en SQL.</text>
+  <text x="95" y="1250" class="note-text">• Trait pointillé : lien logique, sans contrainte FK.</text>
+  <text x="95" y="1295" class="note-text">OrderItems conserve le nom et le prix au moment de l'achat.</text>
+  <text x="95" y="1325" class="note-text">Les autres tables Identity (rôles, jetons, etc.) sont omises.</text>
+  <text x="95" y="1370" class="muted">Types et clés vérifiés dans la migration EF Core.</text>
+
+  <text x="70" y="1475" class="muted">StudyStore — schéma dérivé des migrations et de la configuration EF Core du projet.</text>
+</svg>

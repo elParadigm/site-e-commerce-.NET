@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Diagramme UML de classes — StudyStore</title>
+  <desc id="desc">Diagramme UML des classes ApplicationUser, Category, Product, Order et OrderItem, avec leurs propriétés et relations.</desc>
+  <defs>
+	<style>
+	  text { font-family: "Segoe UI", Arial, sans-serif; fill: #202b2a; }
+	  .title { font-size: 34px; font-weight: 700; }
+	  .subtitle { font-size: 16px; fill: #596663; }
+	  .class { fill: #fffdf9; stroke: #344c48; stroke-width: 2; }
+	  .head { fill: #e8eee8; }
+	  .name { font-size: 21px; font-weight: 700; }
+	  .stereo { font-size: 13px; font-style: italic; fill: #596663; }
+	  .member { font-size: 15px; }
+	  .muted { font-size: 14px; fill: #596663; }
+	  .relation { stroke: #344c48; stroke-width: 2; fill: none; }
+	  .dashed { stroke-dasharray: 8 6; }
+	  .label { font-size: 14px; font-weight: 600; fill: #344c48; }
+	  .note { fill: #f5eee2; stroke: #b64732; stroke-width: 1.5; }
+	  .note-text { font-size: 14px; }
+	</style>
+	<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344c48"/></marker>
+	<marker id="diamond" viewBox="0 0 14 12" refX="1" refY="6" markerWidth="14" markerHeight="12" orient="auto"><path d="M 1 6 L 7 1 L 13 6 L 7 11 z" fill="#344c48" stroke="#344c48" stroke-width="1"/></marker>
+  </defs>
+  <rect width="1500" height="1080" fill="#f7f4ed"/>
+  <text x="60" y="58" class="title">Diagramme UML de classes</text>
+  <text x="60" y="88" class="subtitle">StudyStore — entités métier et relations du code de l’application</text>
+
+  <path d="M 280 415 L 280 600" class="relation dashed"/>
+  <text x="292" y="480" class="label">1</text><text x="292" y="575" class="label">0..*</text>
+  <text x="300" y="510" class="label">UserId (référence logique)</text>
+
+  <path d="M 950 250 L 1040 250" class="relation"/>
+  <text x="958" y="236" class="label">1</text><text x="1010" y="236" class="label">0..*</text>
+
+  <path d="M 540 745 L 700 745" class="relation" marker-start="url(#diamond)"/>
+  <text x="550" y="730" class="label">1</text><text x="665" y="730" class="label">1..*</text>
+
+  <path d="M 1240 465 L 1040 600" class="relation dashed" marker-end="url(#arrow)"/>
+  <text x="1110" y="510" class="label">ProductId (référence logique)</text>
+
+  <g>
+	<rect x="60" y="135" width="440" height="280" rx="8" class="class"/>
+	<path d="M 60 143 Q 60 135 68 135 H 492 Q 500 135 500 143 V 185 H 60 Z" class="head"/>
+	<text x="280" y="158" text-anchor="middle" class="stereo">&lt;&lt;Identity&gt;&gt;</text>
+	<text x="280" y="179" text-anchor="middle" class="name">ApplicationUser</text>
+	<line x1="60" y1="185" x2="500" y2="185" stroke="#344c48"/>
+	<text x="82" y="215" class="member">+ Id : string</text>
+	<text x="82" y="240" class="member">+ UserName : string?</text>
+	<text x="82" y="265" class="member">+ Email : string?</text>
+	<text x="82" y="290" class="member">+ FirstName : string</text>
+	<text x="82" y="315" class="member">+ LastName : string</text>
+	<text x="82" y="340" class="member">+ PhoneNumber : string?</text>
+	<line x1="60" y1="355" x2="500" y2="355" stroke="#344c48"/>
+	<text x="82" y="383" class="member">+ DisplayName : string {lecture seule}</text>
+	<text x="82" y="402" class="muted">Hérite de IdentityUser</text>
+  </g>
+
+  <g>
+	<rect x="560" y="135" width="390" height="230" rx="8" class="class"/>
+	<path d="M 560 143 Q 560 135 568 135 H 942 Q 950 135 950 143 V 180 H 560 Z" class="head"/>
+	<text x="755" y="165" text-anchor="middle" class="name">Category</text>
+	<line x1="560" y1="180" x2="950" y2="180" stroke="#344c48"/>
+	<text x="582" y="212" class="member">+ Id : int</text>
+	<text x="582" y="239" class="member">+ Name : string</text>
+	<line x1="560" y1="258" x2="950" y2="258" stroke="#344c48"/>
+	<text x="582" y="289" class="member">+ Products : ICollection&lt;Product&gt;</text>
+	<text x="582" y="330" class="muted">Nom obligatoire, 80 caractères max.</text>
+  </g>
+
+  <g>
+	<rect x="1040" y="135" width="400" height="330" rx="8" class="class"/>
+	<path d="M 1040 143 Q 1040 135 1048 135 H 1432 Q 1440 135 1440 143 V 180 H 1040 Z" class="head"/>
+	<text x="1240" y="165" text-anchor="middle" class="name">Product</text>
+	<line x1="1040" y1="180" x2="1440" y2="180" stroke="#344c48"/>
+	<text x="1062" y="209" class="member">+ Id : int</text>
+	<text x="1062" y="233" class="member">+ Name : string</text>
+	<text x="1062" y="257" class="member">+ Description : string</text>
+	<text x="1062" y="281" class="member">+ Price : decimal</text>
+	<text x="1062" y="305" class="member">+ ImageUrl : string</text>
+	<text x="1062" y="329" class="member">+ StockQuantity : int</text>
+	<text x="1062" y="353" class="member">+ Popularity : int</text>
+	<text x="1062" y="377" class="member">+ CategoryId : int</text>
+	<line x1="1040" y1="394" x2="1440" y2="394" stroke="#344c48"/>
+	<text x="1062" y="423" class="member">+ Category : Category?</text>
+	<text x="1062" y="448" class="muted">Prix decimal(18,2)</text>
+  </g>
+
+  <g>
+	<rect x="60" y="600" width="480" height="390" rx="8" class="class"/>
+	<path d="M 60 608 Q 60 600 68 600 H 532 Q 540 600 540 608 V 645 H 60 Z" class="head"/>
+	<text x="300" y="630" text-anchor="middle" class="name">Order</text>
+	<line x1="60" y1="645" x2="540" y2="645" stroke="#344c48"/>
+	<text x="82" y="675" class="member">+ Id : int</text>
+	<text x="82" y="699" class="member">+ OrderNumber : string</text>
+	<text x="82" y="723" class="member">+ UserId : string</text>
+	<text x="82" y="747" class="member">+ CustomerName : string</text>
+	<text x="82" y="771" class="member">+ Email : string</text>
+	<text x="82" y="795" class="member">+ ShippingAddress : string</text>
+	<text x="82" y="819" class="member">+ Status : string</text>
+	<text x="82" y="843" class="member">+ PaymentStatus : string</text>
+	<text x="82" y="867" class="member">+ CreatedAt : DateTime</text>
+	<text x="82" y="891" class="member">+ Total : decimal</text>
+	<line x1="60" y1="907" x2="540" y2="907" stroke="#344c48"/>
+	<text x="82" y="937" class="member">+ Items : ICollection&lt;OrderItem&gt;</text>
+	<text x="82" y="970" class="muted">OrderNumber est unique</text>
+  </g>
+
+  <g>
+	<rect x="700" y="600" width="500" height="290" rx="8" class="class"/>
+	<path d="M 700 608 Q 700 600 708 600 H 1192 Q 1200 600 1200 608 V 645 H 700 Z" class="head"/>
+	<text x="950" y="630" text-anchor="middle" class="name">OrderItem</text>
+	<line x1="700" y1="645" x2="1200" y2="645" stroke="#344c48"/>
+	<text x="722" y="677" class="member">+ Id : int</text>
+	<text x="722" y="705" class="member">+ OrderId : int</text>
+	<text x="722" y="733" class="member">+ ProductId : int</text>
+	<text x="722" y="761" class="member">+ ProductName : string</text>
+	<text x="722" y="789" class="member">+ UnitPrice : decimal</text>
+	<text x="722" y="817" class="member">+ Quantity : int</text>
+	<line x1="700" y1="837" x2="1200" y2="837" stroke="#344c48"/>
+	<text x="722" y="866" class="member">+ Order : Order?</text>
+  </g>
+
+  <rect x="700" y="930" width="740" height="94" rx="8" class="note"/>
+  <text x="722" y="960" class="note-text">Relations pleines : relation configurée dans EF Core.</text>
+  <text x="722" y="984" class="note-text">Relations pointillées : identifiant logique stocké, sans navigation/FK configurée.</text>
+  <text x="722" y="1008" class="note-text">Order contient ses OrderItem (suppression en cascade). Les prix sont mémorisés à l'achat.</text>
+  <text x="60" y="1052" class="muted">Généré à partir des modèles de l'application — types et propriétés métier représentés.</text>
+</svg>
