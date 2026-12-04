@@ -39,6 +39,88 @@ public class AdminController(ApplicationDbContext context) : Controller
         return View(products);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> CreateProduct()
+    {
+        await LoadCategoriesAsync(0);
+        return View(new AdminProductViewModel
+        {
+            ImageUrl = "https://placehold.co/600x400?text=Product"
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateProduct(AdminProductViewModel model)
+    {
+        if (!await context.Categories.AnyAsync(category => category.Id == model.CategoryId))
+        {
+            ModelState.AddModelError(nameof(model.CategoryId), "Sélectionnez une catégorie valide.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await LoadCategoriesAsync(model.CategoryId);
+            return View(model);
+        }
+
+        context.Products.Add(new Product
+        {
+            Name = model.Name.Trim(),
+            Description = model.Description.Trim(),
+            Price = model.Price,
+            StockQuantity = model.StockQuantity,
+            Popularity = model.Popularity,
+            ImageUrl = model.ImageUrl.Trim(),
+            CategoryId = model.CategoryId
+        });
+        await context.SaveChangesAsync();
+
+        TempData["AdminMessage"] = "Le produit a été ajouté.";
+        return RedirectToAction(nameof(Products));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Categories()
+    {
+        var model = new AdminCategoriesViewModel
+        {
+            Categories = await context.Categories
+                .Include(category => category.Products)
+                .AsNoTracking()
+                .OrderBy(category => category.Name)
+                .ToListAsync()
+        };
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateCategory(AdminCategoriesViewModel model)
+    {
+        model.Name = model.Name.Trim();
+        if (ModelState.IsValid && await context.Categories.AnyAsync(category => category.Name == model.Name))
+        {
+            ModelState.AddModelError(nameof(model.Name), "Cette catégorie existe déjà.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            model.Categories = await context.Categories
+                .Include(category => category.Products)
+                .AsNoTracking()
+                .OrderBy(category => category.Name)
+                .ToListAsync();
+            return View(nameof(Categories), model);
+        }
+
+        context.Categories.Add(new Category { Name = model.Name });
+        await context.SaveChangesAsync();
+
+        TempData["AdminMessage"] = "La catégorie a été ajoutée.";
+        return RedirectToAction(nameof(Categories));
+    }
+
     public async Task<IActionResult> EditProduct(int id)
     {
         var product = await context.Products.FindAsync(id);

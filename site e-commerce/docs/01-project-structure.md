@@ -1,26 +1,26 @@
-# 1. Project structure
+# 1. Structure du projet
 
-## What is ASP.NET Core?
+## Qu'est-ce qu'ASP.NET Core ?
 
-ASP.NET Core is a framework for building web applications with C#. A browser sends an HTTP request, the application executes C# code, and the server returns HTML to the browser.
+ASP.NET Core est un framework permettant de créer des applications web avec C#. Un navigateur envoie une requête HTTP, l'application exécute du code C# et le serveur renvoie du HTML au navigateur.
 
-## Important folders
+## Dossiers importants
 
-| Folder/file | Purpose |
+| Dossier/fichier | Rôle |
 |---|---|
-| `Program.cs` | Registers services and configures the HTTP pipeline. |
-| `Pages/` | Razor Pages. Each page normally has a `.cshtml` user interface file and a `.cshtml.cs` C# PageModel file. |
-| `Models/` | Classes that represent business data, such as `Product` and `Category`. |
-| `Data/` | Entity Framework Core database context and migrations. |
-| `Areas/Identity/` | Login, registration, and account-management pages provided by ASP.NET Core Identity. |
-| `Controllers/` and `Views/` | Existing MVC implementation from the starter project. The new catalog uses Razor Pages. |
-| `ViewModels/` | Classes designed to carry data to a UI. |
-| `wwwroot/` | Public CSS, JavaScript, and image files. |
-| `appsettings.json` | Application configuration, including the development database connection string. |
-| `docs/` | Explanations for learning and presenting the project. |
+| `Program.cs` | Enregistre les services et configure le pipeline HTTP. |
+| `Pages/` | Pages Razor. Chaque page comprend généralement un fichier d'interface `.cshtml` et un fichier PageModel C# `.cshtml.cs`. |
+| `Models/` | Classes représentant les données métier, comme `Product` et `Category`. |
+| `Data/` | Contexte de base de données et migrations Entity Framework Core. |
+| `Areas/Identity/` | Pages de connexion, d'inscription et de gestion de compte fournies par ASP.NET Core Identity. |
+| `Controllers/` et `Views/` | Implémentation MVC du projet de départ. Le nouveau catalogue utilise Razor Pages. |
+| `ViewModels/` | Classes conçues pour transmettre des données à l'interface utilisateur. |
+| `wwwroot/` | Fichiers publics CSS, JavaScript et images. |
+| `appsettings.json` | Configuration de l'application, notamment la chaîne de connexion à la base de données de développement. |
+| `docs/` | Explications pour apprendre à connaître et présenter le projet. |
 
-## Why are there two C# files for a Razor Page?
+## Pourquoi une page Razor possède-t-elle deux fichiers C# ?
 
-`Pages/Products/Index.cshtml` contains HTML and Razor syntax. `Pages/Products/Index.cshtml.cs` contains the C# logic. Keeping these separate makes the user interface easier to read and test.
+`Pages/Products/Index.cshtml` contient du HTML et la syntaxe Razor. `Pages/Products/Index.cshtml.cs` contient la logique C#. Cette séparation rend l'interface plus facile à lire et à tester.
 
-The `@model` directive connects the `.cshtml` file to its PageModel class.
+La directive `@model` relie le fichier `.cshtml` à sa classe PageModel.

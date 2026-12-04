@@ -1,34 +1,34 @@
-# 3. Entity Framework Core and the database
+# 3. Entity Framework Core et la base de données
 
-## What is EF Core?
+## Qu'est-ce qu'EF Core ?
 
-Entity Framework Core (EF Core) is an object-relational mapper. It lets C# code work with database tables through classes and LINQ queries.
+Entity Framework Core (EF Core) est un mappeur objet-relationnel. Il permet au code C# de manipuler des tables de base de données à l'aide de classes et de requêtes LINQ.
 
-For example:
+Par exemple :
 
-- `Product` represents a product table row.
-- `Category` represents a category table row.
-- `ApplicationDbContext` represents a database session.
-- `DbSet<Product> Products` represents the Products table.
+- `Product` représente une ligne de la table des produits.
+- `Category` représente une ligne de la table des catégories.
+- `ApplicationDbContext` représente une session avec la base de données.
+- `DbSet<Product> Products` représente la table Products.
 
-## Relationships
+## Relations
 
-A product belongs to one category. A category can contain many products. This is a one-to-many relationship configured in `ApplicationDbContext`.
+Un produit appartient à une catégorie. Une catégorie peut contenir plusieurs produits. Cette relation un-à-plusieurs est configurée dans `ApplicationDbContext`.
 
-Orders and order items use the same idea: one order has many order items.
+Le même principe s'applique aux commandes et à leurs lignes : une commande possède plusieurs lignes de commande.
 
-## LINQ query example
+## Exemple de requête LINQ
 
-The catalog builds a query with `context.Products`, then applies filters and ordering. `Where` filters rows, `OrderBy` sorts rows, `Skip` and `Take` implement pagination, and `ToListAsync` executes the query.
+Le catalogue construit une requête avec `context.Products`, puis applique des filtres et un tri. `Where` filtre les lignes, `OrderBy` les trie, `Skip` et `Take` assurent la pagination, et `ToListAsync` exécute la requête.
 
-`AsNoTracking()` is used for read-only pages. It tells EF Core not to track changes for objects that will not be edited.
+`AsNoTracking()` est utilisé sur les pages en lecture seule. Cela indique à EF Core de ne pas suivre les modifications d'objets qui ne seront pas modifiés.
 
-## Migrations and seed data
+## Migrations et données initiales
 
-A migration is a versioned description of database schema changes. The existing migration creates the Identity schema. The context also contains seed data for categories and products.
+Une migration est une description versionnée des modifications du schéma de la base de données. La migration existante crée le schéma Identity. Le contexte contient également des données initiales pour les catégories et les produits.
 
-When the schema changes, create a new migration with the Package Manager Console or the `dotnet ef migrations add` command, then apply it with `dotnet ef database update`.
+Lorsque le schéma change, créez une migration avec la console du gestionnaire de packages ou la commande `dotnet ef migrations add`, puis appliquez-la avec `dotnet ef database update`.
 
-## Development database
+## Base de données de développement
 
-The project currently uses SQL Server LocalDB through the `DefaultConnection` setting in `appsettings.json`. LocalDB is convenient for development. A production deployment should use a protected connection string and a managed database.
+Le projet utilise actuellement SQL Server LocalDB via le paramètre `DefaultConnection` de `appsettings.json`. LocalDB est pratique pour le développement. Un déploiement en production doit utiliser une chaîne de connexion protégée et une base de données gérée.

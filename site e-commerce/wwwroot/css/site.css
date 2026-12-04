@@ -177,6 +177,13 @@ a:hover { color: var(--editorial-red-dark); }
 .product-card .card-body { padding: .9rem 0 1.5rem; }
 .product-card h2 { font-size: 1.45rem; font-weight: 500; }
 .product-card .card-text { max-width: 34rem; font-size: .9rem; }
+.product-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
 
 .product-price {
   color: var(--editorial-ink);

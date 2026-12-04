@@ -1,0 +1,46 @@
+@model site_e_commerce.ViewModels.AdminCategoriesViewModel
+@{
+	ViewData["Title"] = "Gestion des catégories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+	<div><p class="product-category mb-2">Administration</p><h1 class="store-section-title mb-0">Gestion des catégories</h1></div>
+	<a class="btn btn-outline-primary" asp-action="Index">Tableau de bord</a>
+</div>
+@if (TempData["AdminMessage"] is string message)
+{
+	<div class="alert alert-success">@message</div>
+}
+<div class="row g-4">
+	<div class="col-lg-5">
+		<div class="store-detail-card p-4">
+			<h2 class="h4 mb-3">Ajouter une catégorie</h2>
+			<form asp-action="CreateCategory" method="post">
+				<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+				<label asp-for="Name" class="form-label"></label>
+				<input asp-for="Name" class="form-control" />
+				<span asp-validation-for="Name" class="text-danger"></span>
+				<button type="submit" class="btn btn-primary mt-3">Ajouter la catégorie</button>
+			</form>
+		</div>
+	</div>
+	<div class="col-lg-7">
+		<div class="store-detail-card p-4">
+			<h2 class="h4 mb-3">Catégories existantes</h2>
+			@if (Model.Categories.Count == 0)
+			{
+				<p class="text-muted mb-0">Aucune catégorie pour le moment.</p>
+			}
+			else
+			{
+				<ul class="list-group list-group-flush">
+				@foreach (var category in Model.Categories)
+				{
+					<li class="list-group-item d-flex justify-content-between px-0"><span>@category.Name</span><span class="text-muted">@category.Products.Count produit(s)</span></li>
+				}
+				</ul>
+			}
+		</div>
+	</div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

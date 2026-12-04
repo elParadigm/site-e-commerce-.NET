@@ -1,17 +1,17 @@
-# 9. Running and testing
+# 9. Exécution et tests
 
-1. Open the solution in Visual Studio.
-2. Confirm SQL Server LocalDB is installed.
-3. Open Package Manager Console and run `Update-Database`.
-4. Start the project with HTTPS.
-5. Register a user, browse products, test the cart, and complete checkout.
+1. Ouvrez la solution dans Visual Studio.
+2. Vérifiez que SQL Server LocalDB est installé.
+3. Ouvrez la console du gestionnaire de packages et exécutez `Update-Database`.
+4. Démarrez le projet en HTTPS.
+5. Inscrivez un utilisateur, parcourez les produits, testez le panier et passez une commande.
 
-Useful test checklist:
+Liste de vérifications utiles :
 
-- Empty search returns products.
-- Search and category filters work together.
-- Pagination and sorting work.
-- Cart quantities cannot exceed stock.
-- Anonymous users are redirected to login at checkout.
-- A confirmed order appears in My orders.
-- A user cannot view another user's order.
+- Une recherche vide affiche les produits.
+- Les filtres de recherche et de catégorie fonctionnent ensemble.
+- La pagination et le tri fonctionnent.
+- Les quantités du panier ne peuvent pas dépasser le stock.
+- Les utilisateurs anonymes sont redirigés vers la connexion au moment de passer commande.
+- Une commande confirmée apparaît dans la section Mes commandes.
+- Un utilisateur ne peut pas consulter la commande d'un autre.

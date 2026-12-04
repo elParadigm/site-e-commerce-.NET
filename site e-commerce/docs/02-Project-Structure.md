@@ -1,12 +1,12 @@
-# 2. Project structure
+# 2. Structure du projet
 
-- `Models`: database entities such as `Product` and `Order`.
-- `ViewModels`: data shapes sent from controllers to forms and views.
-- `Data/ApplicationDbContext.cs`: EF Core database context and seed data.
-- `Controllers`: receives browser requests and chooses what to do.
-- `Views`: Razor HTML templates displayed to users.
-- `Pages/`: Identity UI supplied by ASP.NET Core.
-- `wwwroot`: CSS, JavaScript, and static files.
-- `docs`: learning and submission documentation.
+- `Models` : entités de la base de données, comme `Product` et `Order`.
+- `ViewModels` : structures de données transmises par les contrôleurs aux formulaires et aux vues.
+- `Data/ApplicationDbContext.cs` : contexte de base de données EF Core et données initiales.
+- `Controllers` : reçoit les requêtes du navigateur et décide des actions à effectuer.
+- `Views` : modèles HTML Razor affichés aux utilisateurs.
+- `Pages/` : interface Identity fournie par ASP.NET Core.
+- `wwwroot` : fichiers CSS, JavaScript et autres fichiers statiques.
+- `docs` : documentation d'apprentissage et de présentation.
 
-A request normally follows this path: browser -> controller -> database/model -> view -> browser.
+Une requête suit généralement ce parcours : navigateur -> contrôleur -> base de données/modèle -> vue -> navigateur.

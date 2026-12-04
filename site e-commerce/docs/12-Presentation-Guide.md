@@ -1,14 +1,14 @@
-# 12. Presentation guide
+# 12. Guide de présentation
 
-Suggested presentation order:
+Ordre de présentation suggéré :
 
-1. State the project objective and users.
-2. Show the architecture: MVC, EF Core, SQL Server, and Identity.
-3. Show the product catalog, search, filters, and details.
-4. Demonstrate adding products and changing cart quantities.
-5. Register or log in, then demonstrate checkout.
-6. Show the confirmation number and order history.
-7. Explain the database schema and class diagram.
-8. Mention that payment is simulated for safety and scope.
+1. Présentez l'objectif du projet et ses utilisateurs.
+2. Présentez l'architecture : MVC, EF Core, SQL Server et Identity.
+3. Montrez le catalogue de produits, la recherche, les filtres et les détails.
+4. Montrez l'ajout de produits et la modification des quantités dans le panier.
+5. Inscrivez-vous ou connectez-vous, puis présentez le paiement.
+6. Affichez le numéro de confirmation et l'historique des commandes.
+7. Expliquez le schéma de la base de données et le diagramme de classes.
+8. Précisez que le paiement est simulé pour des raisons de sécurité et de périmètre du projet.
 
-For the report, include screenshots of the catalog, details, cart, checkout, confirmation, login, and order history pages.
+Dans le rapport, incluez des captures d'écran du catalogue, des détails, du panier, du paiement, de la confirmation, de la connexion et de l'historique des commandes.

@@ -1,6 +1,6 @@
-# 11. Class diagram
+# 11. Diagramme de classes
 
-The following Mermaid diagram can be included in the report or recreated in draw.io.
+Le diagramme Mermaid ci-dessous peut être inclus dans le rapport ou recréé dans draw.io.
 
 ```mermaid
 classDiagram

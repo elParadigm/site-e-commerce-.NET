@@ -1,7 +1,7 @@
-# 7. Authentication
+# 7. Authentification
 
-ASP.NET Core Identity manages registration, login, password hashing, cookies, and logout. The Identity pages are under `Areas/Identity` and are enabled by `AddDefaultIdentity`.
+ASP.NET Core Identity gère l'inscription, la connexion, le hachage des mots de passe, les cookies et la déconnexion. Les pages Identity se trouvent sous `Areas/Identity` et sont activées par `AddDefaultIdentity`.
 
-`[Authorize]` on `CheckoutController` and `AccountController` means only logged-in users can check out or view their orders.
+L'attribut `[Authorize]` sur `CheckoutController` et `AccountController` signifie que seuls les utilisateurs connectés peuvent passer commande ou consulter leurs commandes.
 
-The order stores the authenticated user's ID, so a user cannot access another user's confirmation or order history.
+La commande enregistre l'identifiant de l'utilisateur authentifié ; un utilisateur ne peut donc pas accéder à la confirmation ni à l'historique des commandes d'un autre utilisateur.

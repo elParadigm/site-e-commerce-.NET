@@ -1,7 +1,7 @@
-# 8. Checkout and orders
+# 8. Paiement et commandes
 
-Checkout validates the customer's name, email, and shipping address. It reads the cart from session, checks stock again, creates an `Order` and multiple `OrderItem` records, decreases stock, and saves everything with EF Core.
+Le paiement valide le nom, l'adresse e-mail et l'adresse de livraison du client. Il lit le panier depuis la session, vérifie à nouveau le stock, crée une entité `Order` et plusieurs enregistrements `OrderItem`, diminue le stock et enregistre le tout avec EF Core.
 
-The order number is generated for the confirmation page. `PaymentStatus` is `Simulated payment`; this project intentionally does not process real payments.
+Le numéro de commande est généré pour la page de confirmation. `PaymentStatus` vaut `Simulated payment` : ce projet ne traite volontairement aucun paiement réel.
 
-Order items copy the product name and price at purchase time. This preserves the historical price if the product changes later.
+Les lignes de commande conservent le nom et le prix du produit au moment de l'achat. Le prix historique est ainsi préservé même si le produit change par la suite.

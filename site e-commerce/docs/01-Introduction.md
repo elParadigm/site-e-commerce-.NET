@@ -1,13 +1,13 @@
 # 1. Introduction
 
-Campus Shop is an e-commerce application for viewing technology products, placing products in a cart, and creating an order.
+Campus Shop est une application de commerce électronique qui permet de consulter des produits technologiques, de les ajouter à un panier et de passer commande.
 
 ## Technologies
 
-- .NET 10 and ASP.NET Core
-- MVC controllers and Razor views
-- Entity Framework Core with SQL Server/LocalDB
-- ASP.NET Core Identity for registration and login
-- Bootstrap for the interface
+- .NET 10 et ASP.NET Core
+- Contrôleurs MVC et vues Razor
+- Entity Framework Core avec SQL Server/LocalDB
+- ASP.NET Core Identity pour l'inscription et la connexion
+- Bootstrap pour l'interface
 
-Payment is deliberately simulated. The application does not collect card data or contact a bank.
+Le paiement est volontairement simulé. L'application ne collecte aucune donnée de carte bancaire et ne communique pas avec une banque.

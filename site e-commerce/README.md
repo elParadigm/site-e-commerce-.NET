@@ -1,30 +1,30 @@
-# StudyStore — school e-commerce project
+# StudyStore — projet de commerce électronique scolaire
 
-This project is an educational e-commerce website built with **ASP.NET Core Razor Pages**, **.NET 10**, **Entity Framework Core**, and **ASP.NET Core Identity**.
+Ce projet est un site de commerce électronique à vocation pédagogique, développé avec **ASP.NET Core Razor Pages**, **.NET 10**, **Entity Framework Core** et **ASP.NET Core Identity**.
 
-## Current features
+## Fonctionnalités actuelles
 
-- Product catalog
-- Product search
-- Category filtering
-- Sorting by price, popularity, or newest
+- Catalogue de produits
+- Recherche de produits
+- Filtrage par catégorie
+- Tri par prix, popularité ou date d'ajout
 - Pagination
-- Product details
-- User registration and login infrastructure
-- SQL Server LocalDB database configuration
+- Détails des produits
+- Inscription et connexion des utilisateurs
+- Configuration d'une base de données SQL Server LocalDB
 
-## Run the project
+## Exécuter le projet
 
-1. Open `site e-commerce.slnx` in Visual Studio.
-2. Make sure SQL Server LocalDB is installed.
-3. Run the project with HTTPS.
-4. Open **Products** in the navigation bar.
+1. Ouvrez `site e-commerce.slnx` dans Visual Studio.
+2. Vérifiez que SQL Server LocalDB est installé.
+3. Exécutez le projet en HTTPS.
+4. Ouvrez **Produits** dans la barre de navigation.
 
-The database connection is in `appsettings.json`. In a real application, passwords and production connection strings should not be committed to source control.
+La connexion à la base de données est définie dans `appsettings.json`. Dans une application réelle, les mots de passe et les chaînes de connexion de production ne doivent pas être enregistrés dans le contrôle de code source.
 
-## Documentation path
+## Parcours de la documentation
 
-Read the documents in this order:
+Lisez les documents dans l'ordre suivant :
 
 1. [`docs/01-project-structure.md`](docs/01-project-structure.md)
 2. [`docs/02-razor-pages-basics.md`](docs/02-razor-pages-basics.md)

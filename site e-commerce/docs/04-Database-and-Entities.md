@@ -1,14 +1,14 @@
-# 4. Database and entities
+# 4. Base de données et entités
 
-`ApplicationDbContext` inherits from Identity's EF Core context. Therefore it contains both Identity tables and the shop tables.
+`ApplicationDbContext` hérite du contexte EF Core d'Identity. Il contient donc à la fois les tables Identity et les tables de la boutique.
 
-`DbSet<Product>` means EF Core can query the Products table. `OnModelCreating` defines relationships and initial sample data. Data annotations such as `[Required]` and `[Range]` validate values.
+`DbSet<Product>` permet à EF Core d'interroger la table Products. `OnModelCreating` définit les relations et les données d'exemple initiales. Les annotations de données telles que `[Required]` et `[Range]` valident les valeurs.
 
-When entities change, create a migration in Visual Studio Package Manager Console:
+Lorsque les entités changent, créez une migration dans la console du gestionnaire de packages de Visual Studio :
 
 ```powershell
 Add-Migration AddShopTables
 Update-Database
 ```
 
-The configured connection uses SQL Server LocalDB, which is normally installed with Visual Studio.
+La connexion configurée utilise SQL Server LocalDB, généralement installé avec Visual Studio.

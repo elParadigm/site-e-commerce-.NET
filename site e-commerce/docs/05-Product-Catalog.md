@@ -1,7 +1,7 @@
-# 5. Product catalog
+# 5. Catalogue de produits
 
-`ProductsController.Index` builds an EF Core query. It optionally filters by search text and category, applies a sort order, then uses `Skip` and `Take` for pagination.
+`ProductsController.Index` construit une requête EF Core. Elle peut filtrer les produits par texte de recherche et par catégorie, applique un ordre de tri, puis utilise `Skip` et `Take` pour la pagination.
 
-`Details` loads one product and displays its description, image, price, and available stock.
+`Details` charge un produit et affiche sa description, son image, son prix et le stock disponible.
 
-Products are seeded in `ApplicationDbContext`, so the catalog has sample data after the database migration is applied.
+Les produits sont ajoutés comme données initiales dans `ApplicationDbContext`. Le catalogue contient donc des exemples une fois la migration de la base de données appliquée.

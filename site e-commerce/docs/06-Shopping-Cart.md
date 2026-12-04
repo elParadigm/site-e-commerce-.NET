@@ -1,7 +1,7 @@
-# 6. Shopping cart
+# 6. Panier
 
-The cart stores a dictionary of `productId -> quantity` in the user's session. Session is temporary server-side storage associated with a browser session.
+Le panier stocke un dictionnaire `productId -> quantity` dans la session de l'utilisateur. La session est un stockage temporaire côté serveur associé à une session de navigateur.
 
-`CartController` reads the IDs, loads current product prices from SQL Server, and calculates subtotals. This is important: prices are not trusted from the browser.
+`CartController` lit les identifiants, charge les prix actuels des produits depuis SQL Server et calcule les sous-totaux. C'est important : les prix transmis par le navigateur ne sont pas considérés comme fiables.
 
-Users can add, update, and remove products. The controller limits quantities to available stock.
+Les utilisateurs peuvent ajouter, modifier et supprimer des produits. Le contrôleur limite les quantités au stock disponible.

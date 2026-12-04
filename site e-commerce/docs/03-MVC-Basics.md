@@ -1,11 +1,11 @@
-# 3. MVC basics
+# 3. Notions de base de MVC
 
-MVC means Model-View-Controller.
+MVC signifie Modèle-Vue-Contrôleur.
 
-- **Model** represents data and rules. For example, `Product` has a name and price.
-- **View** is a `.cshtml` file containing HTML and Razor expressions.
-- **Controller** contains actions such as `ProductsController.Index`.
+- **Modèle** : représente les données et les règles. Par exemple, `Product` possède un nom et un prix.
+- **Vue** : fichier `.cshtml` contenant du HTML et des expressions Razor.
+- **Contrôleur** : contient des actions telles que `ProductsController.Index`.
 
-The route `/Products/Details/4` calls the `Details` action and passes product 4 to `Views/Products/Details.cshtml`.
+La route `/Products/Details/4` appelle l'action `Details` et transmet le produit 4 à `Views/Products/Details.cshtml`.
 
-The application uses MVC for the shop. Identity remains Razor Pages because the authentication screens are provided by the Identity framework.
+La boutique utilise MVC. Identity reste basé sur Razor Pages, car les écrans d'authentification sont fournis par le framework Identity.

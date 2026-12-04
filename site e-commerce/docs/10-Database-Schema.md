@@ -1,13 +1,13 @@
-# 10. Database schema
+# 10. Schéma de la base de données
 
-Application tables:
+Tables de l'application :
 
-| Table | Important columns | Relationship |
+| Table | Colonnes importantes | Relation |
 |---|---|---|
-| Categories | Id, Name | One category has many products |
-| Products | Id, Name, Price, StockQuantity, CategoryId | Belongs to one category |
-| Orders | Id, OrderNumber, UserId, Total, ShippingAddress | Has many order items |
-| OrderItems | Id, OrderId, ProductId, ProductName, UnitPrice, Quantity | Belongs to one order |
-| AspNetUsers | Identity-managed user data | One user can have many orders |
+| Categories | Id, Name | Une catégorie possède plusieurs produits |
+| Products | Id, Name, Price, StockQuantity, CategoryId | Appartient à une catégorie |
+| Orders | Id, OrderNumber, UserId, Total, ShippingAddress | Possède plusieurs lignes de commande |
+| OrderItems | Id, OrderId, ProductId, ProductName, UnitPrice, Quantity | Appartient à une commande |
+| AspNetUsers | Données utilisateur gérées par Identity | Un utilisateur peut avoir plusieurs commandes |
 
-Identity also creates its standard role, claim, login, token, and user-role tables.
+Identity crée également ses tables standard pour les rôles, les revendications, les connexions, les jetons et les relations entre utilisateurs et rôles.

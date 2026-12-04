@@ -1,32 +1,32 @@
-# 5. Remaining project milestones
+# 5. Prochaines étapes du projet
 
-This is the recommended implementation order for completing the school project.
+Voici l'ordre d'implémentation recommandé pour terminer le projet scolaire.
 
-## Milestone 1: Shopping cart
+## Étape 1 : panier
 
-Create a cart service that stores product IDs and quantities in the session. Add Razor Pages for viewing the cart, changing quantities, and removing lines. Always reload prices from the database instead of trusting prices sent by the browser.
+Créez un service de panier qui stocke les identifiants des produits et les quantités dans la session. Ajoutez des pages Razor pour afficher le panier, modifier les quantités et supprimer des lignes. Rechargez toujours les prix depuis la base de données au lieu de faire confiance à ceux transmis par le navigateur.
 
-## Milestone 2: Checkout and orders
+## Étape 2 : paiement et commandes
 
-Require the user to log in before checkout. Validate shipping information, create an `Order`, create its `OrderItem` rows, calculate totals on the server, reduce stock, and show a confirmation number.
+Obligez l'utilisateur à se connecter avant de passer commande. Validez les informations de livraison, créez une entité `Order` et ses lignes `OrderItem`, calculez les totaux côté serveur, réduisez le stock et affichez un numéro de confirmation.
 
-## Milestone 3: User profile and order history
+## Étape 3 : profil utilisateur et historique des commandes
 
-Use the authenticated Identity user ID to query only that user's orders. Never allow a user to request another user's order by changing an ID in the URL.
+Utilisez l'identifiant de l'utilisateur Identity authentifié pour ne rechercher que ses commandes. Ne permettez jamais à un utilisateur de consulter la commande d'un autre en modifiant un identifiant dans l'URL.
 
-## Milestone 4: Presentation materials
+## Étape 4 : supports de présentation
 
-Prepare:
+Préparez :
 
-- Screenshots or a video of the home page, catalog, details, cart, checkout, login, and order history.
-- A class diagram showing `Product`, `Category`, `Order`, `OrderItem`, and Identity relationships.
-- A database schema diagram showing tables and foreign keys.
-- A short explanation of Razor Pages, EF Core, model binding, validation, authentication, and session state.
+- Des captures d'écran ou une vidéo de la page d'accueil, du catalogue, des détails, du panier, du paiement, de la connexion et de l'historique des commandes.
+- Un diagramme de classes montrant `Product`, `Category`, `Order`, `OrderItem` et les relations Identity.
+- Un diagramme du schéma de la base de données montrant les tables et les clés étrangères.
+- Une brève explication de Razor Pages, EF Core, de la liaison de modèle, de la validation, de l'authentification et de l'état de session.
 
-## Important security rules
+## Règles de sécurité importantes
 
-- Validate all user input.
-- Calculate prices and totals on the server.
-- Require authorization for profile and order pages.
-- Do not store passwords manually; use ASP.NET Core Identity.
-- Do not commit real passwords, API keys, or production connection strings.
+- Validez toutes les données saisies par les utilisateurs.
+- Calculez les prix et les totaux côté serveur.
+- Exigez une autorisation pour les pages de profil et de commandes.
+- Ne stockez pas les mots de passe manuellement ; utilisez ASP.NET Core Identity.
+- N'enregistrez pas de vrais mots de passe, de clés API ni de chaînes de connexion de production dans le dépôt.
