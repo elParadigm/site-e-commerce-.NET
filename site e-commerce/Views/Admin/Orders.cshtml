@@ -1,0 +1,27 @@
+@model IReadOnlyList<site_e_commerce.Models.Order>
+@{
+	ViewData["Title"] = "Gestion des commandes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+	<div><p class="product-category mb-2">Administration</p><h1 class="store-section-title mb-0">Gestion des commandes</h1></div>
+	<a class="btn btn-outline-primary" asp-action="Index">Tableau de bord</a>
+</div>
+<div class="store-detail-card p-3 p-lg-4">
+	@if (TempData["AdminMessage"] is string message)
+	{
+		<div class="alert alert-success">@message</div>
+	}
+	<p class="text-muted small">Les commandes en attente ou confirmées peuvent être modifiées. Les autres statuts sont en lecture seule.</p>
+	<div class="table-responsive">
+		<table class="table align-middle mb-0">
+			<thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Date</th><th>Statut</th><th class="text-end">Total</th><th></th></tr></thead>
+			<tbody>
+			@foreach (var order in Model)
+			{
+				<tr><td class="fw-semibold">@order.OrderNumber</td><td>@order.CustomerName<br /><small class="text-muted">@order.Email</small></td><td>@order.Items.Sum(item => item.Quantity)</td><td>@order.CreatedAt.ToLocalTime().ToString("g")</td><td><span class="badge text-bg-light">@order.Status</span></td><td class="text-end fw-semibold">@order.Total.ToString("N3") TND</td><td class="text-end">@if (order.Status is site_e_commerce.Models.Order.PendingStatus or site_e_commerce.Models.Order.ConfirmedStatus) { <a class="btn btn-sm btn-outline-primary" asp-action="EditOrder" asp-route-id="@order.Id">Modifier</a> }</td></tr>
+			}
+			</tbody>
+		</table>
+	</div>
+</div>

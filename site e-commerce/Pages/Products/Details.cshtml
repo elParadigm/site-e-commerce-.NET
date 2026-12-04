@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model site_e_commerce.Pages.Products.DetailsModel
+@{
+	ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="mb-4">
+	<a asp-page="/Products/Index">&larr; Retour au catalogue</a>
+</div>
+
+<div class="row g-0 store-detail-card overflow-hidden">
+	<div class="col-md-6 p-3 p-lg-4">
+		<img src="@Model.Product.ImageUrl" class="detail-image" alt="@Model.Product.Name" />
+	</div>
+	<div class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-center">
+		<small class="product-category">@Model.Product.Category?.Name</small>
+		<h1 class="store-section-title mt-2">@Model.Product.Name</h1>
+		<p class="lead">@Model.Product.Description</p>
+		<p class="display-6 product-price">@Model.Product.Price.ToString("N3") TND</p>
+		<p>
+			@if (Model.Product.StockQuantity > 0)
+			{
+				<span class="badge text-bg-success">@Model.Product.StockQuantity disponible(s)</span>
+			}
+			else
+			{
+				<span class="badge text-bg-danger">Rupture de stock</span>
+			}
+		</p>
+		@if (Model.Product.StockQuantity > 0)
+		{
+			<form asp-controller="Cart" asp-action="Add" method="post">
+				<input type="hidden" name="productId" value="@Model.Product.Id" />
+				<input type="hidden" name="quantity" value="1" />
+				<button class="btn btn-primary btn-lg px-4" type="submit">Ajouter au panier</button>
+			</form>
+		}
+	</div>
+</div>

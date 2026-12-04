@@ -1,0 +1,8 @@
+@model site_e_commerce.Models.Order
+@{
+	ViewData["Title"] = "Commande confirmée";
+}
+
+<div class="text-center mb-4"><h1 class="text-success">Commande confirmée</h1><p>Votre paiement simulé a été accepté.</p><p class="lead">Numéro de commande : <strong>@Model.OrderNumber</strong></p></div>
+<div class="card mx-auto" style="max-width: 700px"><div class="card-body"><p><strong>Client :</strong> @Model.CustomerName</p><p><strong>Adresse de livraison :</strong> @Model.ShippingAddress</p><p><strong>Total :</strong> @Model.Total.ToString("N3") TND</p><p><strong>Statut :</strong> @Model.Status</p><hr /><ul class="list-group list-group-flush">@foreach (var item in Model.Items) { <li class="list-group-item d-flex justify-content-between"><span>@item.ProductName x @item.Quantity</span><span>@((item.UnitPrice * item.Quantity).ToString("N3")) TND</span></li> }</ul></div></div>
+<a class="btn btn-primary mt-4" asp-controller="Account" asp-action="Orders">Voir mes commandes</a>

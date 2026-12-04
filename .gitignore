@@ -1,0 +1,14 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio user settings
+.vs/
+**/*.user
+**/*.suo
+
+# Local and backup configuration
+**/appsettings.Development.json
+**/Properties/serviceDependencies.local.json
+**/Properties/serviceDependencies.local.json.user
+**/*.bak
