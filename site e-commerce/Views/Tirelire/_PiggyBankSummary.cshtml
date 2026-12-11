@@ -1,0 +1,89 @@
+@model site_e_commerce.ViewModels.PiggyBankViewModel
+@{
+	var piggyBank = Model.PiggyBank;
+	var reservationPercent = (int)(site_e_commerce.Models.PiggyBank.ReservationThreshold * 100);
+}
+
+<div class="row g-0 store-detail-card overflow-hidden mb-4">
+	<div class="col-md-5 p-3 p-lg-4"><img src="@piggyBank.Product?.ImageUrl" class="detail-image" alt="@piggyBank.Product?.Name" /></div>
+	<div class="col-md-7 p-4 p-lg-5 d-flex flex-column justify-content-center">
+		<small class="product-category">Tirelire de @piggyBank.OwnerName · <span class="tirelire-status tirelire-status-@(piggyBank.Status.ToLowerInvariant())">@piggyBank.StatusLabel</span></small>
+		<h1 class="store-section-title mt-2">@piggyBank.Product?.Name</h1>
+
+		<div class="tirelire-amounts mt-3">
+			<strong>@piggyBank.SavedAmount.ToString("N3") TND</strong>
+			<span>épargnés sur @piggyBank.TargetAmount.ToString("N3") TND</span>
+		</div>
+		<div class="tirelire-progress my-3" role="progressbar" aria-label="Progression de la tirelire" aria-valuenow="@piggyBank.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+			<div class="tirelire-progress-fill" style="width: @piggyBank.ProgressPercent%"></div>
+			<span class="tirelire-progress-marker" style="left: @reservationPercent%" title="Réservation du produit à @reservationPercent %"></span>
+		</div>
+		<div class="d-flex justify-content-between small text-muted">
+			<span>@piggyBank.ProgressPercent % atteint</span>
+			<span>Reste : @piggyBank.RemainingAmount.ToString("N3") TND</span>
+		</div>
+		<p class="small mt-3 mb-0">
+			@if (piggyBank.IsStockReserved)
+			{
+				<span class="badge text-bg-success">Exemplaire réservé</span>
+			}
+			else if (piggyBank.Status == site_e_commerce.Models.PiggyBank.ActiveStatus)
+			{
+				<span class="text-muted">Le produit sera réservé dès @piggyBank.ReservationAmount.ToString("N3") TND épargnés (@reservationPercent %).</span>
+			}
+		</p>
+
+		@if (piggyBank.Status == site_e_commerce.Models.PiggyBank.ActiveStatus)
+		{
+			if (User.Identity?.IsAuthenticated == true)
+			{
+				<form asp-controller="Tirelire" asp-action="Contribute" method="post" class="tirelire-form mt-4">
+					<input type="hidden" name="Code" value="@piggyBank.ShareCode" />
+					<label class="form-label fw-semibold" for="Amount">Ajouter de l'argent</label>
+					<div class="d-flex flex-wrap gap-2 mb-2">
+						@foreach (var quickAmount in Model.QuickAmounts)
+						{
+							<button type="button" class="btn btn-sm btn-outline-primary" onclick="this.form.Amount.value = @quickAmount">+@quickAmount TND</button>
+						}
+					</div>
+					<div class="d-flex gap-2 mb-2">
+						<input class="form-control" type="number" id="Amount" name="Amount" min="1" step="1" value="20" style="max-width: 140px" required />
+						<input class="form-control" type="text" name="Message" maxlength="200" placeholder="Petit message (facultatif)" />
+					</div>
+					<button class="btn btn-primary px-4" type="submit">Verser (paiement simulé)</button>
+				</form>
+			}
+			else
+			{
+				<a class="btn btn-primary mt-4 align-self-start" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path">Se connecter pour participer</a>
+			}
+		}
+	</div>
+</div>
+
+<div class="store-detail-card p-3 p-lg-4">
+	<h2 class="h4 mb-3">Versements</h2>
+	@if (piggyBank.Contributions.Count == 0)
+	{
+		<p class="text-muted mb-0">Aucun versement pour le moment. Soyez le premier !</p>
+	}
+	else
+	{
+		<ul class="list-group list-group-flush">
+			@foreach (var contribution in piggyBank.Contributions.OrderByDescending(item => item.CreatedAt))
+			{
+				<li class="list-group-item d-flex justify-content-between align-items-start bg-transparent px-0">
+					<div>
+						<span class="fw-semibold">@contribution.ContributorName</span>
+						<small class="text-muted ms-2">@contribution.CreatedAt.ToLocalTime().ToString("g")</small>
+						@if (!string.IsNullOrWhiteSpace(contribution.Message))
+						{
+							<div class="tirelire-message">« @contribution.Message »</div>
+						}
+					</div>
+					<span class="fw-semibold">+@contribution.Amount.ToString("N3") TND</span>
+				</li>
+			}
+		</ul>
+	}
+</div>

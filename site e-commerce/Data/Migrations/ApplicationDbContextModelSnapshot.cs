@@ -270,6 +270,39 @@ namespace site_e_commerce.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("site_e_commerce.Models.Contribution", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ContributorName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("PiggyBankId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PiggyBankId");
+
+                    b.ToTable("Contributions");
+                });
+
             modelBuilder.Entity("site_e_commerce.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -355,6 +388,66 @@ namespace site_e_commerce.Data.Migrations
                     b.HasIndex("OrderId");
 
                     b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("site_e_commerce.Models.PiggyBank", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsStockReserved")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OwnerName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SavedAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ShareCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
+
+                    b.Property<string>("ShippingAddress")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("TargetAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("ShareCode")
+                        .IsUnique();
+
+                    b.ToTable("PiggyBanks");
                 });
 
             modelBuilder.Entity("site_e_commerce.Models.Product", b =>
@@ -518,6 +611,17 @@ namespace site_e_commerce.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("site_e_commerce.Models.Contribution", b =>
+                {
+                    b.HasOne("site_e_commerce.Models.PiggyBank", "PiggyBank")
+                        .WithMany("Contributions")
+                        .HasForeignKey("PiggyBankId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PiggyBank");
+                });
+
             modelBuilder.Entity("site_e_commerce.Models.OrderItem", b =>
                 {
                     b.HasOne("site_e_commerce.Models.Order", "Order")
@@ -527,6 +631,17 @@ namespace site_e_commerce.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("site_e_commerce.Models.PiggyBank", b =>
+                {
+                    b.HasOne("site_e_commerce.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("site_e_commerce.Models.Product", b =>
@@ -548,6 +663,11 @@ namespace site_e_commerce.Data.Migrations
             modelBuilder.Entity("site_e_commerce.Models.Order", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("site_e_commerce.Models.PiggyBank", b =>
+                {
+                    b.Navigation("Contributions");
                 });
 #pragma warning restore 612, 618
         }

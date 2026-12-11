@@ -1,0 +1,16 @@
+@model site_e_commerce.ViewModels.PiggyBankViewModel
+@{
+	ViewData["Title"] = $"Tirelire de {Model.PiggyBank.OwnerName}";
+}
+
+<div class="mb-4">
+	<p class="product-category mb-2">Participer à une tirelire</p>
+	<h2 class="store-section-title mb-2">@Model.PiggyBank.OwnerName économise pour un produit</h2>
+	<p class="text-muted mb-0">Chaque versement, même petit, rapproche @Model.PiggyBank.OwnerName de son achat.</p>
+</div>
+@if (Model.IsOwner)
+{
+	<div class="alert alert-info">C'est votre tirelire. <a asp-action="Details" asp-route-id="@Model.PiggyBank.Id">Gérer ma tirelire</a>.</div>
+}
+<partial name="_Messages" />
+<partial name="_PiggyBankSummary" model="Model" />

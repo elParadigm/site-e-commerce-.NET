@@ -254,3 +254,54 @@ a:hover { color: var(--editorial-red-dark); }
   .product-grid-item:nth-child(5n + 1) .product-image-wrap { height: 210px; }
   .product-card h2 { font-size: 1.1rem; }
 }
+
+/* ---------- Tirelire (fonctionnalité spéciale) ---------- */
+.tirelire-progress {
+  position: relative;
+  height: 18px;
+  background: #e9e3da;
+  border: 1px solid var(--editorial-line);
+}
+
+.tirelire-progress-sm { height: 8px; }
+
+.tirelire-progress-fill {
+  height: 100%;
+  background: var(--editorial-red);
+  transition: width .6s ease;
+}
+
+.tirelire-progress-marker {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--editorial-ink);
+}
+
+.tirelire-amounts strong {
+  display: block;
+  color: var(--editorial-red);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tirelire-amounts span { color: var(--editorial-muted); }
+
+.tirelire-status { color: var(--editorial-gold); }
+.tirelire-status-completed { color: #2f7d4f; }
+.tirelire-status-cancelled { color: var(--editorial-muted); }
+
+.tirelire-message {
+  color: var(--editorial-muted);
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+.tirelire-card { color: var(--editorial-ink); }
+.tirelire-card:hover { color: var(--editorial-red); }
+
+.tirelire-steps { padding-left: 1.2rem; color: var(--editorial-muted); }
+.tirelire-steps li { margin-bottom: .35rem; }

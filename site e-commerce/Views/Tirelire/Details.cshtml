@@ -1,0 +1,34 @@
+@model site_e_commerce.ViewModels.PiggyBankViewModel
+@{
+	ViewData["Title"] = "Ma tirelire";
+	var piggyBank = Model.PiggyBank;
+}
+
+<div class="mb-4"><a asp-action="Index">&larr; Mes tirelires</a></div>
+<partial name="_Messages" />
+
+@if (piggyBank.Status == site_e_commerce.Models.PiggyBank.CompletedStatus)
+{
+	<div class="alert alert-success">Tirelire terminée : votre commande a été créée. <a asp-controller="Account" asp-action="Orders">Voir mes commandes</a>.</div>
+}
+
+@if (piggyBank.Status == site_e_commerce.Models.PiggyBank.ActiveStatus)
+{
+	<div class="store-detail-card tirelire-share p-3 p-lg-4 mb-4">
+		<p class="product-category mb-2">Partager</p>
+		<p class="mb-2">Envoyez ce lien à vos proches pour qu'ils participent à votre tirelire :</p>
+		<div class="d-flex gap-2">
+			<input class="form-control" type="text" value="@Model.ShareUrl" readonly onclick="this.select()" />
+			<button class="btn btn-outline-primary" type="button" onclick="navigator.clipboard.writeText('@Model.ShareUrl'); this.textContent = 'Copié !'">Copier</button>
+		</div>
+	</div>
+}
+
+<partial name="_PiggyBankSummary" model="Model" />
+
+@if (piggyBank.Status == site_e_commerce.Models.PiggyBank.ActiveStatus)
+{
+	<form asp-action="Cancel" asp-route-id="@piggyBank.Id" method="post" class="mt-4" onsubmit="return confirm('Annuler cette tirelire ? L\'argent sera remboursé (simulation).');">
+		<button class="btn btn-outline-danger" type="submit">Annuler la tirelire</button>
+	</form>
+}

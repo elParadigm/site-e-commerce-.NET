@@ -1,0 +1,8 @@
+@if (TempData["TirelireMessage"] is string message)
+{
+	<div class="alert alert-success">@message</div>
+}
+@if (TempData["TirelireError"] is string error)
+{
+	<div class="alert alert-danger">@error</div>
+}

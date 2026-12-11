@@ -226,6 +226,17 @@ public class AdminController(ApplicationDbContext context) : Controller
         return RedirectToAction(nameof(Orders));
     }
 
+    public async Task<IActionResult> Tirelires()
+    {
+        var piggyBanks = await context.PiggyBanks
+            .Include(piggyBank => piggyBank.Product)
+            .Include(piggyBank => piggyBank.Contributions)
+            .AsNoTracking()
+            .OrderByDescending(piggyBank => piggyBank.CreatedAt)
+            .ToListAsync();
+        return View(piggyBanks);
+    }
+
     private static bool CanEditOrder(Order order) => order.Status is Order.PendingStatus or Order.ConfirmedStatus;
 
     private async Task LoadCategoriesAsync(int selectedCategoryId)

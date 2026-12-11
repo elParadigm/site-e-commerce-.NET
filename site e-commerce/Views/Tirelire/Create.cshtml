@@ -1,0 +1,36 @@
+@model site_e_commerce.ViewModels.CreatePiggyBankViewModel
+@{
+	ViewData["Title"] = "Ouvrir une tirelire";
+	var reservationPercent = (int)(site_e_commerce.Models.PiggyBank.ReservationThreshold * 100);
+}
+
+<div class="row g-0 store-detail-card overflow-hidden">
+	<div class="col-md-5 p-3 p-lg-4"><img src="@Model.ImageUrl" class="detail-image" alt="@Model.ProductName" /></div>
+	<div class="col-md-7 p-4 p-lg-5">
+		<p class="product-category mb-2">Ouvrir une tirelire</p>
+		<h1 class="store-section-title mb-2">@Model.ProductName</h1>
+		<p class="display-6 product-price">@Model.Price.ToString("N3") TND</p>
+		<ol class="tirelire-steps">
+			<li>Le prix est <strong>bloqué</strong> dès maintenant, même s'il augmente plus tard.</li>
+			<li>Ajoutez de l'argent quand vous voulez, à partir de 1 TND.</li>
+			<li>Partagez le lien : vos proches peuvent participer.</li>
+			<li>À @reservationPercent %, un exemplaire est <strong>réservé</strong> pour vous.</li>
+			<li>À 100 %, la commande est <strong>créée automatiquement</strong>.</li>
+		</ol>
+		<form asp-action="Create" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<input type="hidden" asp-for="ProductId" />
+			<div class="mb-3">
+				<label asp-for="ShippingAddress" class="form-label"></label>
+				<textarea asp-for="ShippingAddress" class="form-control" rows="2"></textarea>
+				<span asp-validation-for="ShippingAddress" class="text-danger"></span>
+			</div>
+			<button class="btn btn-primary btn-lg px-4" type="submit">Ouvrir ma tirelire</button>
+			<a class="btn btn-outline-secondary btn-lg ms-2" asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId">Annuler</a>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

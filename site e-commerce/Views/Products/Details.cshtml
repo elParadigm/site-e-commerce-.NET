@@ -18,6 +18,8 @@
 				<input class="form-control" type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" style="max-width: 100px" />
 				<button class="btn btn-primary btn-lg px-4" type="submit">Ajouter au panier</button>
 			</form>
+			<a class="btn btn-outline-primary mt-3 align-self-start" asp-controller="Tirelire" asp-action="Create" asp-route-productId="@Model.Id">Ouvrir une tirelire</a>
+			<small class="text-muted mt-2">Payez en plusieurs fois, avec l'aide de vos proches.</small>
 		}
 		else
 		{

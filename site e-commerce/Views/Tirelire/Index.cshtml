@@ -1,0 +1,34 @@
+@model IReadOnlyList<site_e_commerce.Models.PiggyBank>
+@{
+	ViewData["Title"] = "Mes tirelires";
+}
+
+<div class="mb-4">
+	<p class="product-category mb-2">Épargne progressive</p>
+	<h1 class="store-section-title mb-2">Mes tirelires</h1>
+	<p class="text-muted mb-0">Achetez un produit en plusieurs petits versements, seul ou avec l'aide de vos proches.</p>
+</div>
+<partial name="_Messages" />
+@if (Model.Count == 0)
+{
+	<div class="alert alert-info">Vous n'avez pas encore de tirelire. Ouvrez-en une depuis la page d'un produit. <a asp-controller="Products" asp-action="Index">Parcourir les produits</a>.</div>
+}
+else
+{
+	<div class="row g-3">
+		@foreach (var piggyBank in Model)
+		{
+			<div class="col-md-6 col-xl-4">
+				<a class="tirelire-card store-detail-card d-block p-3 p-lg-4 h-100 text-decoration-none" asp-action="Details" asp-route-id="@piggyBank.Id">
+					<small class="product-category"><span class="tirelire-status tirelire-status-@(piggyBank.Status.ToLowerInvariant())">@piggyBank.StatusLabel</span></small>
+					<h2 class="h4 mt-2">@piggyBank.Product?.Name</h2>
+					<div class="tirelire-progress my-3"><div class="tirelire-progress-fill" style="width: @piggyBank.ProgressPercent%"></div></div>
+					<div class="d-flex justify-content-between small">
+						<span class="fw-semibold">@piggyBank.SavedAmount.ToString("N3") / @piggyBank.TargetAmount.ToString("N3") TND</span>
+						<span class="text-muted">@piggyBank.ProgressPercent %</span>
+					</div>
+				</a>
+			</div>
+		}
+	</div>
+}

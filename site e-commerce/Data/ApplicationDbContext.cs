@@ -10,6 +10,8 @@ namespace site_e_commerce.Data
         public DbSet<Product> Products => Set<Product>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+        public DbSet<PiggyBank> PiggyBanks => Set<PiggyBank>();
+        public DbSet<Contribution> Contributions => Set<Contribution>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -29,6 +31,22 @@ namespace site_e_commerce.Data
                 .HasOne(item => item.Order)
                 .WithMany(order => order.Items)
                 .HasForeignKey(item => item.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<PiggyBank>()
+                .HasOne(piggyBank => piggyBank.Product)
+                .WithMany()
+                .HasForeignKey(piggyBank => piggyBank.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<PiggyBank>()
+                .HasIndex(piggyBank => piggyBank.ShareCode)
+                .IsUnique();
+
+            builder.Entity<Contribution>()
+                .HasOne(contribution => contribution.PiggyBank)
+                .WithMany(piggyBank => piggyBank.Contributions)
+                .HasForeignKey(contribution => contribution.PiggyBankId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Entity<Category>().HasData(
