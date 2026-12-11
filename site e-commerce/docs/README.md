@@ -14,6 +14,7 @@ Ce dossier présente le projet depuis ses bases. Lisez les fichiers dans l'ordre
 - [10 Schéma de la base de données](10-Database-Schema.md)
 - [11 Diagramme de classes](11-Class-Diagram.md)
 - [12 Guide de présentation](12-Presentation-Guide.md)
+- [13 Fonctionnalité spéciale : la Tirelire](13-Tirelire.md)
 
 ## Diagrammes exportables
 

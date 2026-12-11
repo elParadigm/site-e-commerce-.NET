@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1740" viewBox="0 0 1500 1740" role="img" aria-labelledby="title desc">
   <title id="title">Diagramme UML de classes — StudyStore</title>
-  <desc id="desc">Diagramme UML des classes ApplicationUser, Category, Product, Order et OrderItem, avec leurs propriétés et relations.</desc>
+  <desc id="desc">Diagramme UML des classes ApplicationUser, Category, Product, Order, OrderItem, PiggyBank et Contribution, avec leurs propriétés et relations.</desc>
   <defs>
 	<style>
 	  text { font-family: "Segoe UI", Arial, sans-serif; fill: #202b2a; }
@@ -17,11 +17,14 @@
 	  .label { font-size: 14px; font-weight: 600; fill: #344c48; }
 	  .note { fill: #f5eee2; stroke: #b64732; stroke-width: 1.5; }
 	  .note-text { font-size: 14px; }
+	  .feature { fill: #fffdf9; stroke: #b64732; stroke-width: 2.5; }
+	  .feature-head { fill: #f5e3dc; }
+	  .section { font-size: 24px; font-weight: 700; fill: #b64732; }
 	</style>
 	<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344c48"/></marker>
 	<marker id="diamond" viewBox="0 0 14 12" refX="1" refY="6" markerWidth="14" markerHeight="12" orient="auto"><path d="M 1 6 L 7 1 L 13 6 L 7 11 z" fill="#344c48" stroke="#344c48" stroke-width="1"/></marker>
   </defs>
-  <rect width="1500" height="1080" fill="#f7f4ed"/>
+  <rect width="1500" height="1740" fill="#f7f4ed"/>
   <text x="60" y="58" class="title">Diagramme UML de classes</text>
   <text x="60" y="88" class="subtitle">StudyStore — entités métier et relations du code de l’application</text>
 
@@ -124,5 +127,72 @@
   <text x="722" y="960" class="note-text">Relations pleines : relation configurée dans EF Core.</text>
   <text x="722" y="984" class="note-text">Relations pointillées : identifiant logique stocké, sans navigation/FK configurée.</text>
   <text x="722" y="1008" class="note-text">Order contient ses OrderItem (suppression en cascade). Les prix sont mémorisés à l'achat.</text>
-  <text x="60" y="1052" class="muted">Généré à partir des modèles de l'application — types et propriétés métier représentés.</text>
+
+  <line x1="60" y1="1085" x2="1440" y2="1085" stroke="#b64732" stroke-width="1.5"/>
+  <text x="60" y="1122" class="section">Fonctionnalité spéciale — Tirelire</text>
+  <text x="560" y="1122" class="subtitle">Acheter un produit en plusieurs versements, seul ou avec ses proches</text>
+
+  <path d="M 620 1290 L 800 1290" class="relation" marker-start="url(#diamond)"/>
+  <text x="632" y="1275" class="label">1</text><text x="760" y="1275" class="label">0..*</text>
+
+  <path d="M 500 1150 L 500 994" class="relation dashed" marker-end="url(#arrow)"/>
+  <text x="512" y="1040" class="label">OrderId (référence logique)</text>
+  <text x="512" y="1060" class="label">0..1 commande créée à 100 %</text>
+
+  <path d="M 620 1432 H 1470 V 300 H 1444" class="relation" marker-end="url(#arrow)"/>
+  <text x="632" y="1454" class="label">0..*</text><text x="1452" y="290" class="label">1</text>
+  <text x="1010" y="1454" class="label">ProductId (FK, suppression restreinte)</text>
+
+  <g>
+	<rect x="60" y="1150" width="560" height="519" rx="8" class="feature"/>
+	<path d="M 60 1158 Q 60 1150 68 1150 H 612 Q 620 1150 620 1158 V 1195 H 60 Z" class="feature-head"/>
+	<text x="340" y="1169" text-anchor="middle" class="stereo">&lt;&lt;Tirelire&gt;&gt;</text>
+	<text x="340" y="1189" text-anchor="middle" class="name">PiggyBank</text>
+	<line x1="60" y1="1195" x2="620" y2="1195" stroke="#b64732"/>
+	<text x="82" y="1223" class="member">+ Id : int</text>
+	<text x="82" y="1247" class="member">+ ShareCode : string</text>
+	<text x="82" y="1271" class="member">+ UserId : string</text>
+	<text x="82" y="1295" class="member">+ OwnerName : string</text>
+	<text x="82" y="1319" class="member">+ ShippingAddress : string</text>
+	<text x="82" y="1343" class="member">+ ProductId : int</text>
+	<text x="82" y="1367" class="member">+ TargetAmount : decimal</text>
+	<text x="82" y="1391" class="member">+ SavedAmount : decimal</text>
+	<text x="82" y="1415" class="member">+ Status : string</text>
+	<text x="82" y="1439" class="member">+ IsStockReserved : bool</text>
+	<text x="82" y="1463" class="member">+ OrderId : int?</text>
+	<text x="82" y="1487" class="member">+ CreatedAt : DateTime</text>
+	<line x1="60" y1="1499" x2="620" y2="1499" stroke="#b64732"/>
+	<text x="82" y="1519" class="member">+ Product : Product?</text>
+	<text x="82" y="1543" class="member">+ Contributions : ICollection&lt;Contribution&gt;</text>
+	<line x1="60" y1="1555" x2="620" y2="1555" stroke="#b64732"/>
+	<text x="82" y="1575" class="member">+ RemainingAmount : decimal {lecture seule}</text>
+	<text x="82" y="1599" class="member">+ ReservationAmount : decimal {lecture seule}</text>
+	<text x="82" y="1623" class="member">+ ProgressPercent : int {lecture seule}</text>
+	<text x="82" y="1647" class="member">+ StatusLabel : string {lecture seule}</text>
+  </g>
+
+  <g>
+	<rect x="800" y="1150" width="440" height="247" rx="8" class="feature"/>
+	<path d="M 800 1158 Q 800 1150 808 1150 H 1232 Q 1240 1150 1240 1158 V 1195 H 800 Z" class="feature-head"/>
+	<text x="1020" y="1169" text-anchor="middle" class="stereo">&lt;&lt;Tirelire&gt;&gt;</text>
+	<text x="1020" y="1189" text-anchor="middle" class="name">Contribution</text>
+	<line x1="800" y1="1195" x2="1240" y2="1195" stroke="#b64732"/>
+	<text x="822" y="1223" class="member">+ Id : int</text>
+	<text x="822" y="1247" class="member">+ PiggyBankId : int</text>
+	<text x="822" y="1271" class="member">+ ContributorName : string</text>
+	<text x="822" y="1295" class="member">+ Amount : decimal</text>
+	<text x="822" y="1319" class="member">+ Message : string?</text>
+	<text x="822" y="1343" class="member">+ CreatedAt : DateTime</text>
+	<line x1="800" y1="1355" x2="1240" y2="1355" stroke="#b64732"/>
+	<text x="822" y="1375" class="member">+ PiggyBank : PiggyBank?</text>
+  </g>
+
+  <rect x="800" y="1480" width="640" height="150" rx="8" class="note"/>
+  <text x="822" y="1510" class="note-text" font-weight="700">Règles métier de la tirelire</text>
+  <text x="822" y="1536" class="note-text">• Prix figé à l'ouverture (TargetAmount).</text>
+  <text x="822" y="1560" class="note-text">• À 30 % : un exemplaire est retiré du stock (IsStockReserved).</text>
+  <text x="822" y="1584" class="note-text">• À 100 % : une Order est créée automatiquement (OrderId).</text>
+  <text x="822" y="1608" class="note-text">• UserId : référence logique vers ApplicationUser, comme Order.</text>
+
+  <text x="60" y="1715" class="muted">Généré à partir des modèles de l'application — types et propriétés métier représentés.</text>
 </svg>

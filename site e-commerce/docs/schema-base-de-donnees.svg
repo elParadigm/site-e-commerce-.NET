@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1510" viewBox="0 0 1600 1510" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2290" viewBox="0 0 1600 2290" role="img" aria-labelledby="title desc">
   <title id="title">Schéma relationnel de la base de données — StudyStore</title>
-  <desc id="desc">Schéma des tables Categories, Products, Orders, OrderItems et des colonnes principales de AspNetUsers, avec les clés réellement configurées.</desc>
+  <desc id="desc">Schéma des tables Categories, Products, Orders, OrderItems, PiggyBanks, Contributions et des colonnes principales de AspNetUsers, avec les clés réellement configurées.</desc>
   <defs>
 	<style>
 	  text { font-family: "Segoe UI", Arial, sans-serif; fill: #202b2a; }
@@ -17,18 +17,23 @@
 	  .note { fill: #f5eee2; stroke: #b64732; stroke-width: 1.5; }
 	  .note-text { font-size: 14px; }
 	  .muted { font-size: 14px; fill: #596663; }
+	  .feature { fill: #fffdf9; stroke: #b64732; stroke-width: 2.5; }
+	  .feature-head { fill: #f5e3dc; }
+	  .section { font-size: 24px; font-weight: 700; fill: #b64732; }
 	</style>
 	<marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344c48"/></marker>
 	<marker id="logical-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b64732"/></marker>
   </defs>
-  <rect width="1600" height="1510" fill="#f7f4ed"/>
+  <rect width="1600" height="2290" fill="#f7f4ed"/>
   <text x="60" y="58" class="title">Schéma relationnel de la base de données</text>
   <text x="60" y="88" class="subtitle">StudyStore — SQL Server / Entity Framework Core</text>
 
   <path d="M 650 275 L 880 275" class="relation" marker-end="url(#fk)"/>
-  <text x="670" y="258" class="label">Categories.Id ← Products.CategoryId</text>
+  <text x="662" y="258" class="label">Categories.Id ←</text>
+  <text x="662" y="300" class="label">Products.CategoryId</text>
   <path d="M 650 810 L 880 810" class="logical" marker-start="url(#logical-arrow)"/>
-  <text x="665" y="790" class="label">UserId (référence logique, sans FK SQL)</text>
+  <text x="662" y="790" class="label">UserId (référence logique,</text>
+  <text x="662" y="836" class="label">sans FK SQL)</text>
   <path d="M 1205 1100 L 1205 1160" class="relation" marker-end="url(#fk)"/>
   <text x="1220" y="1138" class="label">OrderId</text>
 
@@ -131,5 +136,70 @@
   <text x="95" y="1325" class="note-text">Les autres tables Identity (rôles, jetons, etc.) sont omises.</text>
   <text x="95" y="1370" class="muted">Types et clés vérifiés dans la migration EF Core.</text>
 
-  <text x="70" y="1475" class="muted">StudyStore — schéma dérivé des migrations et de la configuration EF Core du projet.</text>
+
+  <line x1="70" y1="1500" x2="1530" y2="1500" stroke="#b64732" stroke-width="1.5"/>
+  <text x="70" y="1540" class="section">Fonctionnalité spéciale — Tirelire</text>
+  <text x="480" y="1540" class="subtitle">Tables ajoutées par la migration AddPiggyBanks</text>
+
+  <path d="M 650 1720 L 880 1720" class="relation" marker-end="url(#fk)"/>
+  <text x="662" y="1703" class="label">PiggyBanks.Id ←</text>
+  <text x="662" y="1745" class="label">Contributions.PiggyBankId</text>
+
+  <path d="M 1530 520 H 1570 V 2168 H 360 V 2127" class="relation" marker-end="url(#fk)"/>
+  <text x="900" y="2156" class="label">Products.Id ← PiggyBanks.ProductId (suppression restreinte)</text>
+
+  <g>
+	<rect x="70" y="1580" width="580" height="543" rx="8" class="feature"/>
+	<path d="M 70 1588 Q 70 1580 78 1580 H 642 Q 650 1580 650 1588 V 1628 H 70 Z" class="feature-head"/>
+	<text x="360" y="1609" text-anchor="middle" class="table-name">PiggyBanks</text>
+	<line x1="70" y1="1628" x2="650" y2="1628" stroke="#b64732"/>
+	<text x="92" y="1661" class="key">PK</text><text x="145" y="1661" class="row">Id — int, identité</text>
+	<line x1="70" y1="1674" x2="650" y2="1674" stroke="#e1ddd4"/>
+	<text x="92" y="1704" class="key">UQ</text><text x="145" y="1704" class="row">ShareCode — nvarchar(12), unique</text>
+	<line x1="70" y1="1717" x2="650" y2="1717" stroke="#e1ddd4"/>
+	<text x="145" y="1747" class="row">UserId — nvarchar(max), NOT NULL (pas de FK SQL)</text>
+	<line x1="70" y1="1760" x2="650" y2="1760" stroke="#e1ddd4"/>
+	<text x="145" y="1790" class="row">OwnerName — nvarchar(120), NOT NULL</text>
+	<line x1="70" y1="1803" x2="650" y2="1803" stroke="#e1ddd4"/>
+	<text x="145" y="1833" class="row">ShippingAddress — nvarchar(300), NOT NULL</text>
+	<line x1="70" y1="1846" x2="650" y2="1846" stroke="#e1ddd4"/>
+	<text x="92" y="1876" class="key">FK</text><text x="145" y="1876" class="row">ProductId — int, NOT NULL → Products.Id</text>
+	<line x1="70" y1="1889" x2="650" y2="1889" stroke="#e1ddd4"/>
+	<text x="145" y="1919" class="row">TargetAmount / SavedAmount — decimal(18,2)</text>
+	<line x1="70" y1="1932" x2="650" y2="1932" stroke="#e1ddd4"/>
+	<text x="145" y="1962" class="row">Status — nvarchar(20), NOT NULL</text>
+	<line x1="70" y1="1975" x2="650" y2="1975" stroke="#e1ddd4"/>
+	<text x="145" y="2005" class="row">IsStockReserved — bit, NOT NULL</text>
+	<line x1="70" y1="2018" x2="650" y2="2018" stroke="#e1ddd4"/>
+	<text x="145" y="2048" class="row">OrderId — int, nullable (pas de FK SQL)</text>
+	<line x1="70" y1="2061" x2="650" y2="2061" stroke="#e1ddd4"/>
+	<text x="145" y="2091" class="row">CreatedAt — datetime2, NOT NULL</text>
+  </g>
+
+  <g>
+	<rect x="880" y="1580" width="650" height="328" rx="8" class="feature"/>
+	<path d="M 880 1588 Q 880 1580 888 1580 H 1522 Q 1530 1580 1530 1588 V 1628 H 880 Z" class="feature-head"/>
+	<text x="1205" y="1609" text-anchor="middle" class="table-name">Contributions</text>
+	<line x1="880" y1="1628" x2="1530" y2="1628" stroke="#b64732"/>
+	<text x="902" y="1661" class="key">PK</text><text x="955" y="1661" class="row">Id — int, identité</text>
+	<line x1="880" y1="1674" x2="1530" y2="1674" stroke="#e1ddd4"/>
+	<text x="902" y="1704" class="key">FK</text><text x="955" y="1704" class="row">PiggyBankId — int, NOT NULL → PiggyBanks.Id (cascade)</text>
+	<line x1="880" y1="1717" x2="1530" y2="1717" stroke="#e1ddd4"/>
+	<text x="955" y="1747" class="row">ContributorName — nvarchar(120), NOT NULL</text>
+	<line x1="880" y1="1760" x2="1530" y2="1760" stroke="#e1ddd4"/>
+	<text x="955" y="1790" class="row">Amount — decimal(18,2), NOT NULL</text>
+	<line x1="880" y1="1803" x2="1530" y2="1803" stroke="#e1ddd4"/>
+	<text x="955" y="1833" class="row">Message — nvarchar(200), nullable</text>
+	<line x1="880" y1="1846" x2="1530" y2="1846" stroke="#e1ddd4"/>
+	<text x="955" y="1876" class="row">CreatedAt — datetime2, NOT NULL</text>
+  </g>
+
+  <rect x="880" y="1948" width="650" height="170" rx="8" class="note"/>
+  <text x="905" y="1980" class="note-text" font-weight="700">À noter pour la tirelire</text>
+  <text x="905" y="2010" class="note-text">• ShareCode unique : code du lien de partage.</text>
+  <text x="905" y="2036" class="note-text">• Supprimer une tirelire supprime ses versements (cascade).</text>
+  <text x="905" y="2062" class="note-text">• UserId et OrderId : liens logiques, comme Orders.UserId.</text>
+  <text x="905" y="2088" class="note-text">• À 100 %, une ligne est créée dans Orders et OrderItems.</text>
+
+  <text x="70" y="2260" class="muted">StudyStore — schéma dérivé des migrations et de la configuration EF Core du projet.</text>
 </svg>
