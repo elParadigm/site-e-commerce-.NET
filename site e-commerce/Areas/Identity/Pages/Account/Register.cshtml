@@ -17,15 +17,15 @@
 						<input asp-for="Input.FirstName" class="form-control" autocomplete="given-name" />
 						<span asp-validation-for="Input.FirstName" class="text-danger"></span>
 					</div>
-					<div class="col-12">
-						<label asp-for="Input.PhoneNumber" class="form-label"></label>
-						<input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" />
-						<span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
-					</div>
 					<div class="col-sm-6">
 						<label asp-for="Input.LastName" class="form-label"></label>
 						<input asp-for="Input.LastName" class="form-control" autocomplete="family-name" />
 						<span asp-validation-for="Input.LastName" class="text-danger"></span>
+					</div>
+					<div class="col-12">
+						<label asp-for="Input.PhoneNumber" class="form-label"></label>
+						<input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" />
+						<span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
 					</div>
 					<div class="col-12">
 						<label asp-for="Input.Email" class="form-label"></label>

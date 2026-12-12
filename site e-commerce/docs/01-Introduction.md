@@ -1,6 +1,6 @@
 # 1. Introduction
 
-Campus Shop est une application de commerce électronique qui permet de consulter des produits technologiques, de les ajouter à un panier et de passer commande.
+StudyStore est une application de commerce électronique qui permet de consulter des produits technologiques, de les ajouter à un panier et de passer commande.
 
 ## Technologies
 

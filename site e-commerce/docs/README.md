@@ -1,4 +1,4 @@
-# Documentation de Campus Shop
+# Documentation de StudyStore
 
 Ce dossier présente le projet depuis ses bases. Lisez les fichiers dans l'ordre numérique.
 
